@@ -1,6 +1,6 @@
 use std::{collections::HashMap, fs};
 
-fn part1(input: &str) -> i32 {
+fn distribute_into_buckets(input: &str) -> Vec<Vec<&str>> {
     let id_freqs = input
         .lines()
         .map(str::trim)
@@ -8,62 +8,36 @@ fn part1(input: &str) -> i32 {
             map.entry(e).and_modify(|v| *v += 1).or_insert(1);
             map
         });
-    let max_freq = id_freqs.values().copied().max().unwrap_or(0);
 
-    let buckets = id_freqs
+    // Bucket the ids by frequency
+    let max_freq = id_freqs.values().copied().max().unwrap_or(0);
+    id_freqs
         .iter()
         .fold(vec![vec![]; max_freq + 1], |mut acc, (k, v)| {
             acc[*v].push(*k);
             acc
-        });
+        })
+}
 
-    let mut top_three: Vec<&str> = vec![];
-    for bucket in buckets.iter().rev() {
-        for item in bucket {
-            top_three.push(*item);
-            if top_three.len() == 3 {
-                return top_three
-                    .iter()
-                    .map(|v| v.parse::<i32>().unwrap())
-                    .product();
-            }
-        }
-    }
-
-    0
+fn part1(input: &str) -> i32 {
+    // ids will be ordered by frequency so we can just grab top 3 from end of list
+    distribute_into_buckets(input)
+        .iter()
+        .flatten()
+        .rev()
+        .take(3)
+        .map(|v| v.parse::<i32>().unwrap())
+        .product()
 }
 
 fn part2(input: &str) -> i32 {
-    let id_freqs = input
-        .lines()
-        .map(str::trim)
-        .fold(HashMap::new(), |mut map, e| {
-            map.entry(e).and_modify(|v| *v += 1).or_insert(1);
-            map
-        });
-    let max_freq = id_freqs.values().copied().max().unwrap_or(0);
-
-    let buckets = id_freqs
+    // basically same as part 1 but take the first 3 elements
+    distribute_into_buckets(input)
         .iter()
-        .fold(vec![vec![]; max_freq + 1], |mut acc, (k, v)| {
-            acc[*v].push(*k);
-            acc
-        });
-
-    let mut bot_three: Vec<&str> = vec![];
-    for bucket in buckets.iter() {
-        for item in bucket {
-            bot_three.push(*item);
-            if bot_three.len() == 3 {
-                return bot_three
-                    .iter()
-                    .map(|v| v.parse::<i32>().unwrap())
-                    .product();
-            }
-        }
-    }
-
-    0
+        .flatten()
+        .take(3)
+        .map(|v| v.parse::<i32>().unwrap())
+        .product()
 }
 
 fn main() {
