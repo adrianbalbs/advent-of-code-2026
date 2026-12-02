@@ -32,10 +32,12 @@ fn part1(input: &str) -> u32 {
 }
 
 fn part2(input: &str) -> u32 {
-    // Cluster the waypoints together in the order of rvbgyo which gives the optimal distance
-    let [r_str, v_str, b_str, g_str, y_str, o_str] = ['r', 'v', 'b', 'g', 'y', 'o']
-        .map(|ch| input.chars().filter(|&c| c == ch).collect::<String>());
-    part1(&format!("{r_str}{v_str}{b_str}{g_str}{y_str}{o_str}"))
+    // Cluster the waypoints together in the order of 'rvbgyo' which gives the optimal distance
+    part1(
+        &['r', 'v', 'b', 'g', 'y', 'o']
+            .map(|ch| input.chars().filter(|&c| c == ch).collect::<String>())
+            .join(""),
+    )
 }
 
 fn main() {
