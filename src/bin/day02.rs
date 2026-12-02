@@ -32,6 +32,9 @@ fn part1(input: &str) -> u32 {
 }
 
 fn part2(input: &str) -> u32 {
+    // Count frequencies of what we have
+    // take from the largest frequency
+    let mut curr_pos = 'r';
     0
 }
 
