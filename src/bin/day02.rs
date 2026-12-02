@@ -1,4 +1,4 @@
-use std::fs;
+use std::{fs, iter::repeat};
 
 fn waypoint_to_pos(c: char) -> u32 {
     match c {
@@ -34,8 +34,15 @@ fn part1(input: &str) -> u32 {
 fn part2(input: &str) -> u32 {
     // Count frequencies of what we have
     // take from the largest frequency
-    let mut curr_pos = 'r';
-    0
+    // Rearrange the input
+    let r_str = input.chars().filter(|c| *c == 'r').collect::<String>();
+    let v_str = input.chars().filter(|c| *c == 'v').collect::<String>();
+    let b_str = input.chars().filter(|c| *c == 'b').collect::<String>();
+    let g_str = input.chars().filter(|c| *c == 'g').collect::<String>();
+    let y_str = input.chars().filter(|c| *c == 'y').collect::<String>();
+    let o_str = input.chars().filter(|c| *c == 'o').collect::<String>();
+    let lol = format!("{r_str}{v_str}{b_str}{g_str}{y_str}{o_str}");
+    part1(&lol)
 }
 
 fn main() {
@@ -66,6 +73,12 @@ mod tests {
     fn test_part1_3() {
         let input = "vvvvvv";
         assert_eq!(part1(input), 35);
+    }
+
+    #[test]
+    fn test_part2_1() {
+        let input = "rybryb";
+        assert_eq!(part1(input), 32);
     }
 
     // #[test]
