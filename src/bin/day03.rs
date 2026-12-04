@@ -35,7 +35,38 @@ fn part1(input: &str) -> u32 {
 }
 
 fn part2(input: &str) -> u32 {
-    0
+    let grid = input
+        .trim()
+        .lines()
+        .map(|l| l.chars().collect::<Vec<char>>())
+        .collect::<Vec<Vec<char>>>();
+    let row_size = grid.len();
+    let col_size = grid[0].len();
+
+    let mut squares = 0;
+
+    // Holy brute force
+    for (row, cols) in grid.iter().enumerate() {
+        for (col, _) in cols.iter().enumerate() {
+            for i in 1..cmp::min(row_size - row, col_size - col) {
+                let top_left = col;
+                let top_right = col + i;
+                let bot_left = row + i;
+
+                for rotation in 0..top_right - top_left {
+                    if grid[row][top_left + rotation] == '#'
+                        && grid[row + rotation][top_right] == '#'
+                        && grid[bot_left - rotation][col] == '#'
+                        && grid[bot_left][top_right - rotation] == '#'
+                    {
+                        squares += 1;
+                    }
+                }
+            }
+        }
+    }
+
+    squares
 }
 
 fn main() {
