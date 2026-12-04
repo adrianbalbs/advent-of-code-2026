@@ -18,13 +18,12 @@ fn part1(input: &str) -> u32 {
                 continue;
             }
             for i in 1..cmp::min(row_size - row, col_size - col) {
-                let top_left = col;
-                let top_right = col + i;
-                let bot_left = row + i;
-                if grid[row][top_left] == '#'
-                    && grid[row][top_right] == '#'
-                    && grid[bot_left][col] == '#'
-                    && grid[bot_left][top_right] == '#'
+                let col_dx = col + i;
+                let row_dy = row + i;
+                if grid[row][col] == '#'
+                    && grid[row][col_dx] == '#'
+                    && grid[row_dy][col] == '#'
+                    && grid[row_dy][col_dx] == '#'
                 {
                     squares += 1;
                 }
@@ -49,15 +48,16 @@ fn part2(input: &str) -> u32 {
     for (row, cols) in grid.iter().enumerate() {
         for (col, _) in cols.iter().enumerate() {
             for i in 1..cmp::min(row_size - row, col_size - col) {
-                let top_left = col;
-                let top_right = col + i;
-                let bot_left = row + i;
+                let col_dx = col + i;
+                let row_dy = row + i;
 
-                for rotation in 0..top_right - top_left {
-                    if grid[row][top_left + rotation] == '#'
-                        && grid[row + rotation][top_right] == '#'
-                        && grid[bot_left - rotation][col] == '#'
-                        && grid[bot_left][top_right - rotation] == '#'
+                // When the top left corner gets to where the right corner used to
+                // be, stop the loop
+                for rotation in 0..col_dx - col {
+                    if grid[row][col + rotation] == '#'
+                        && grid[row + rotation][col_dx] == '#'
+                        && grid[row_dy - rotation][col] == '#'
+                        && grid[row_dy][col_dx - rotation] == '#'
                     {
                         squares += 1;
                     }
